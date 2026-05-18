@@ -1,0 +1,41 @@
+name: tv_app
+description: Aplikasi nonton series TV - Latres Mobile
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Untuk HTTP request ke API TVMaze
+  http: ^1.2.0
+
+  # Untuk menyimpan data login (username, status login)
+  shared_preferences: ^2.2.2
+
+  # Untuk menyimpan data favorit secara lokal (database lokal)
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+  # Icon tambahan
+  cupertino_icons: ^1.0.6
+
+  # Untuk hapus tag HTML dari summary TVMaze
+  flutter_html: ^3.0.0-beta.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+  # Code generator untuk Hive model
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.6
+
+flutter:
+  uses-material-design: true
