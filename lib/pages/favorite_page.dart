@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../models/favorite_show.dart'; // Model favorit
-import 'detail_page.dart';             // Halaman detail
+import 'detail_page.dart'; // Halaman detail
 
 class FavoritePage extends StatelessWidget {
   const FavoritePage({super.key});
@@ -23,7 +23,8 @@ class FavoritePage extends StatelessWidget {
       backgroundColor: const Color(0xFF141414),
       appBar: AppBar(
         title: const Text('Daftar Favorit'),
-        automaticallyImplyLeading: false, // Hilangkan tombol back (karena ini tab)
+        automaticallyImplyLeading:
+            false, // Hilangkan tombol back (karena ini tab)
       ),
 
       // ValueListenableBuilder = widget yang otomatis rebuild
@@ -60,7 +61,7 @@ class FavoritePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Tambahkan show ke favorit\ndari halaman detail',
+                    'Tambahkan game ke favorit\ndari halaman detail',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.grey[700],
@@ -134,18 +135,22 @@ class _FavoriteItem extends StatelessWidget {
           context: context,
           builder: (context) => AlertDialog(
             backgroundColor: const Color(0xFF2A2A2A),
-            title: const Text('Hapus Favorit', style: TextStyle(color: Colors.white)),
+            title: const Text('Hapus Favorit',
+                style: TextStyle(color: Colors.white)),
             content: Text(
               'Hapus "${show.name}" dari favorit?',
               style: const TextStyle(color: Colors.white70),
             ),
             actions: [
               TextButton(
-                onPressed: () => Navigator.pop(context, false), // Kembali dengan false
-                child: const Text('Batal', style: TextStyle(color: Colors.grey)),
+                onPressed: () =>
+                    Navigator.pop(context, false), // Kembali dengan false
+                child:
+                    const Text('Batal', style: TextStyle(color: Colors.grey)),
               ),
               TextButton(
-                onPressed: () => Navigator.pop(context, true), // Kembali dengan true
+                onPressed: () =>
+                    Navigator.pop(context, true), // Kembali dengan true
                 child: const Text('Hapus', style: TextStyle(color: Colors.red)),
               ),
             ],
@@ -191,7 +196,6 @@ class _FavoriteItem extends StatelessWidget {
           ),
           child: Row(
             children: [
-
               // ── Gambar Thumbnail ───────────────────────────
               ClipRRect(
                 borderRadius: BorderRadius.circular(6),
@@ -256,14 +260,16 @@ class _FavoriteItem extends StatelessWidget {
 
               // ── Tombol Hapus ───────────────────────────────
               IconButton(
-                icon: const Icon(Icons.delete_outline, color: Color(0xFFE50914)),
+                icon:
+                    const Icon(Icons.delete_outline, color: Color(0xFFE50914)),
                 onPressed: () async {
                   // Konfirmasi hapus lewat dialog
                   final confirmed = await showDialog<bool>(
                     context: context,
                     builder: (context) => AlertDialog(
                       backgroundColor: const Color(0xFF2A2A2A),
-                      title: const Text('Hapus Favorit', style: TextStyle(color: Colors.white)),
+                      title: const Text('Hapus Favorit',
+                          style: TextStyle(color: Colors.white)),
                       content: Text(
                         'Hapus "${show.name}" dari favorit?',
                         style: const TextStyle(color: Colors.white70),
@@ -271,11 +277,13 @@ class _FavoriteItem extends StatelessWidget {
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.pop(context, false),
-                          child: const Text('Batal', style: TextStyle(color: Colors.grey)),
+                          child: const Text('Batal',
+                              style: TextStyle(color: Colors.grey)),
                         ),
                         TextButton(
                           onPressed: () => Navigator.pop(context, true),
-                          child: const Text('Hapus', style: TextStyle(color: Colors.red)),
+                          child: const Text('Hapus',
+                              style: TextStyle(color: Colors.red)),
                         ),
                       ],
                     ),

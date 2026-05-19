@@ -21,7 +21,6 @@ class LoginPage extends StatefulWidget {
 // State class terpisah dari Widget class
 // Semua logika dan variabel yang berubah ada di sini
 class _LoginPageState extends State<LoginPage> {
-
   // TextEditingController = mengontrol dan membaca isi TextField
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -47,7 +46,8 @@ class _LoginPageState extends State<LoginPage> {
     setState(() => _isLoading = true);
 
     // Ambil nilai dari TextField
-    final username = _usernameController.text.trim(); // trim() = hapus spasi di awal/akhir
+    final username =
+        _usernameController.text.trim(); // trim() = hapus spasi di awal/akhir
     final password = _passwordController.text;
 
     // Simulasi delay login (karena tidak ada server autentikasi)
@@ -64,13 +64,15 @@ class _LoginPageState extends State<LoginPage> {
     // Simpan status login ke SharedPreferences
     // SharedPreferences = penyimpanan key-value persisten di device
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('isLoggedIn', true);    // Tandai sudah login
-    await prefs.setString('username', username); // Simpan username untuk ditampilkan di profil
+    await prefs.setBool('isLoggedIn', true); // Tandai sudah login
+    await prefs.setString(
+        'username', username); // Simpan username untuk ditampilkan di profil
 
     // Setelah login berhasil, pindah ke MainPage
     // pushAndRemoveUntil = pindah halaman DAN hapus semua halaman sebelumnya dari stack
     // Ini memastikan user tidak bisa kembali ke LoginPage dengan tombol Back
-    if (mounted) { // mounted = widget masih ada di tree (belum di-dispose)
+    if (mounted) {
+      // mounted = widget masih ada di tree (belum di-dispose)
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (_) => const MainPage()),
@@ -109,7 +111,6 @@ class _LoginPageState extends State<LoginPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               // crossAxisAlignment.stretch = semua child mengisi lebar penuh
               children: [
-
                 const SizedBox(height: 60), // Spacer vertikal
 
                 // ── Logo & Judul ──────────────────────────────
@@ -120,7 +121,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 const SizedBox(height: 16),
                 const Text(
-                  'NontonSkuy!',
+                  'Hydra Games',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white,
@@ -190,7 +191,9 @@ class _LoginPageState extends State<LoginPage> {
                     // Tombol untuk show/hide password
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscurePassword ? Icons.visibility : Icons.visibility_off,
+                        _obscurePassword
+                            ? Icons.visibility
+                            : Icons.visibility_off,
                         color: Colors.grey[500],
                       ),
                       onPressed: () {

@@ -7,8 +7,8 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import '../services/tv_service.dart';   // Service API
-import '../models/favorite_show.dart';  // Model favorit
+import '../services/tv_service.dart'; // Service API
+import '../models/favorite_show.dart'; // Model favorit
 
 class DetailPage extends StatefulWidget {
   final int showId; // ID show yang akan ditampilkan
@@ -20,7 +20,6 @@ class DetailPage extends StatefulWidget {
 }
 
 class _DetailPageState extends State<DetailPage> {
-
   // Data detail show dari API
   Map<String, dynamic>? _showData;
 
@@ -138,7 +137,8 @@ class _DetailPageState extends State<DetailPage> {
         // karena halaman ini di-push ke navigation stack
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () => Navigator.pop(context), // Kembali ke halaman sebelumnya
+          onPressed: () =>
+              Navigator.pop(context), // Kembali ke halaman sebelumnya
         ),
       ),
 
@@ -164,7 +164,8 @@ class _DetailPageState extends State<DetailPage> {
             const SizedBox(height: 16),
             Text(_errorMessage!, style: const TextStyle(color: Colors.white)),
             const SizedBox(height: 16),
-            ElevatedButton(onPressed: _loadDetail, child: const Text('Coba Lagi')),
+            ElevatedButton(
+                onPressed: _loadDetail, child: const Text('Coba Lagi')),
           ],
         ),
       );
@@ -173,14 +174,16 @@ class _DetailPageState extends State<DetailPage> {
     // Data state
     if (_showData == null) return const SizedBox();
 
-    final show = _showData!; // ! = null assertion (kita yakin tidak null di sini)
+    final show =
+        _showData!; // ! = null assertion (kita yakin tidak null di sini)
 
     // Ekstrak semua data yang diperlukan
     final name = show['name'] as String? ?? 'Unknown';
     final imageUrl = TvService.extractImageUrl(show);
     final rating = TvService.extractRating(show);
     final genres = TvService.extractGenres(show);
-    final summary = TvService.cleanSummary(show['summary'] as String?);
+    final summary =
+        TvService.cleanSummary(show['short_description'] as String?);
     final network = show['network']?['name'] as String?;
     final status = show['status'] as String?;
     final premiered = show['premiered'] as String?;
@@ -191,7 +194,6 @@ class _DetailPageState extends State<DetailPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           // ── Gambar Banner ─────────────────────────────────
           Stack(
             // Stack = menumpuk widget di atas satu sama lain
@@ -206,13 +208,15 @@ class _DetailPageState extends State<DetailPage> {
                       errorBuilder: (_, __, ___) => Container(
                         height: 350,
                         color: const Color(0xFF2A2A2A),
-                        child: const Icon(Icons.movie, color: Colors.grey, size: 80),
+                        child: const Icon(Icons.movie,
+                            color: Colors.grey, size: 80),
                       ),
                     )
                   : Container(
                       height: 350,
                       color: const Color(0xFF2A2A2A),
-                      child: const Icon(Icons.movie, color: Colors.grey, size: 80),
+                      child:
+                          const Icon(Icons.movie, color: Colors.grey, size: 80),
                     ),
 
               // Gradient overlay di bawah gambar agar teks terbaca
@@ -245,7 +249,6 @@ class _DetailPageState extends State<DetailPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 // Judul
                 Text(
                   name,
@@ -278,20 +281,25 @@ class _DetailPageState extends State<DetailPage> {
                     // Status
                     if (status != null)
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
                           color: status == 'Running'
                               ? Colors.green.withOpacity(0.2)
                               : Colors.grey.withOpacity(0.2),
                           borderRadius: BorderRadius.circular(4),
                           border: Border.all(
-                            color: status == 'Running' ? Colors.green : Colors.grey,
+                            color: status == 'Running'
+                                ? Colors.green
+                                : Colors.grey,
                           ),
                         ),
                         child: Text(
                           status,
                           style: TextStyle(
-                            color: status == 'Running' ? Colors.green : Colors.grey,
+                            color: status == 'Running'
+                                ? Colors.green
+                                : Colors.grey,
                             fontSize: 12,
                           ),
                         ),
@@ -304,7 +312,7 @@ class _DetailPageState extends State<DetailPage> {
                 if (genres.isNotEmpty) ...[
                   Wrap(
                     // Wrap = seperti Row tapi otomatis pindah baris jika tidak muat
-                    spacing: 8,  // Jarak horizontal antar chip
+                    spacing: 8, // Jarak horizontal antar chip
                     children: genres.map((genre) {
                       // map() = transformasi setiap elemen list
                       return Chip(
@@ -315,8 +323,10 @@ class _DetailPageState extends State<DetailPage> {
                             fontSize: 11,
                           ),
                         ),
-                        backgroundColor: const Color(0xFFE50914).withOpacity(0.1),
-                        side: const BorderSide(color: Color(0xFFE50914), width: 0.5),
+                        backgroundColor:
+                            const Color(0xFFE50914).withOpacity(0.1),
+                        side: const BorderSide(
+                            color: Color(0xFFE50914), width: 0.5),
                         padding: EdgeInsets.zero,
                         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       );
@@ -326,9 +336,10 @@ class _DetailPageState extends State<DetailPage> {
                 ],
 
                 // Info tambahan (Network, Premiered, Language)
-                _buildInfoRow(Icons.tv, 'Network', network ?? 'Unknown'),
+                _buildInfoRow(Icons.tv, 'Release Date', network ?? 'Unknown'),
                 if (premiered != null)
-                  _buildInfoRow(Icons.calendar_today, 'Tayang Perdana', premiered),
+                  _buildInfoRow(
+                      Icons.calendar_today, 'Tayang Perdana', premiered),
                 if (language != null)
                   _buildInfoRow(Icons.language, 'Bahasa', language),
 
@@ -343,12 +354,12 @@ class _DetailPageState extends State<DetailPage> {
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text('Fitur nonton belum tersedia 😅'),
+                              content: Text('Game belum tersedia 😅'),
                             ),
                           );
                         },
-                        icon: const Icon(Icons.play_arrow),
-                        label: const Text('Nonton'),
+                        icon: const Icon(Icons.gamepad),
+                        label: const Text('Mainkan'),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 12),
                         ),
@@ -365,7 +376,9 @@ class _DetailPageState extends State<DetailPage> {
                         style: OutlinedButton.styleFrom(
                           padding: EdgeInsets.zero,
                           side: BorderSide(
-                            color: _isFavorite ? const Color(0xFFE50914) : Colors.grey,
+                            color: _isFavorite
+                                ? const Color(0xFFE50914)
+                                : Colors.grey,
                           ),
                           backgroundColor: _isFavorite
                               ? const Color(0xFFE50914).withOpacity(0.1)
@@ -373,7 +386,9 @@ class _DetailPageState extends State<DetailPage> {
                         ),
                         child: Icon(
                           _isFavorite ? Icons.favorite : Icons.favorite_border,
-                          color: _isFavorite ? const Color(0xFFE50914) : Colors.grey,
+                          color: _isFavorite
+                              ? const Color(0xFFE50914)
+                              : Colors.grey,
                           size: 22,
                         ),
                       ),

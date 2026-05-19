@@ -9,22 +9,22 @@ import 'dart:convert'; // Untuk decode JSON
 import 'package:http/http.dart' as http; // Package HTTP untuk request ke API
 
 class TvService {
-  // Base URL API TVMaze - semua endpoint berawal dari sini
-  static const String _baseUrl = 'https://api.tvmaze.com';
+  // Base URL API Freetogames - semua endpoint berawal dari sini
+  static const String _baseUrl = 'https://www.freetogame.com/api/games';
 
   // ============================================================
   // METHOD: fetchShows()
-  // FUNGSI: Mengambil daftar semua shows dari TVMaze
-  // RETURN: List<Map<String, dynamic>> = daftar show dalam format Map/JSON
+  // FUNGSI: Mengambil daftar semua games dari Freetogames
+  // RETURN: List<Map<String, dynamic>> = daftar game dalam format Map/JSON
   // ============================================================
-  static Future<List<Map<String, dynamic>>> fetchShows() async {
+  static Future<List<dynamic>> fetchShows() async {
     // Future = operasi async yang akan selesai di masa depan
     // async/await memungkinkan kita menunggu hasil tanpa memblokir UI
 
     try {
-      // Buat HTTP GET request ke endpoint /shows
+      // Buat HTTP GET request ke endpoint /games
       final response = await http.get(
-        Uri.parse('$_baseUrl/shows'), // Parse string URL menjadi objek Uri
+        Uri.parse('$_baseUrl'), // Parse string URL menjadi objek Uri
       );
 
       // Cek apakah request berhasil (status code 200 = OK)
@@ -35,14 +35,15 @@ class TvService {
 
         // Cast setiap elemen menjadi Map<String, dynamic>
         // Map<String, dynamic> = dictionary/object dengan key String dan value apapun
-        return data.cast<Map<String, dynamic>>();
+        print("Data: $data");
+        return data;
       } else {
         // Jika status bukan 200, lempar exception
-        throw Exception('Gagal memuat shows: ${response.statusCode}');
+        throw Exception('Gagal memuat games: ${response.statusCode}');
       }
     } catch (e) {
       // Catch semua error (network error, parse error, dll)
-      throw Exception('Error: $e');
+      throw Exception('Error oposeh: $e');
     }
   }
 
@@ -55,17 +56,18 @@ class TvService {
   static Future<Map<String, dynamic>> fetchShowDetail(int id) async {
     try {
       final response = await http.get(
-        Uri.parse('$_baseUrl/shows/$id'), // Endpoint detail: /shows/{id}
+        // Uri.parse('$_baseUrl?id=$id'), // Endpoint detail: /games/{id}
+        Uri.parse('https://www.freetogame.com/api/game?id=$id'),
       );
 
       if (response.statusCode == 200) {
         // json.decode untuk single object menghasilkan Map, bukan List
         return json.decode(response.body) as Map<String, dynamic>;
       } else {
-        throw Exception('Gagal memuat detail show: ${response.statusCode}');
+        throw Exception('Gagal memuat detail game: ${response.statusCode}');
       }
     } catch (e) {
-      throw Exception('Error: $e');
+      throw Exception('Error apasih: $e');
     }
   }
 
@@ -93,13 +95,19 @@ class TvService {
   //         Gambar ada di show['image']['medium'] dan bisa null
   // ============================================================
   static String? extractImageUrl(Map<String, dynamic> show) {
-    final imageData = show['image'];
+    final imageData = show['thumbnail'];
     if (imageData == null) return null;
 
-    // Kita pakai 'medium' untuk list (ukuran sedang)
-    // Ada juga 'original' untuk gambar penuh
-    return imageData['medium'] as String?;
+    return imageData as String?;
   }
+
+  // static List<String> extractImageUrl(Map<String, dynamic> show) {
+  //   final imageUrl = show['thumbnail'];
+  //   if (imageUrl == null) return [];
+
+  //   // Cast List<dynamic> ke List<String>
+  //   return [imageUrl as String];
+  // }
 
   // ============================================================
   // HELPER: extractGenres(show)

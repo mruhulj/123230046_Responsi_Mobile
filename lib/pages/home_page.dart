@@ -7,7 +7,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/tv_service.dart'; // Service untuk fetch API (dipisah dari UI)
-import 'detail_page.dart';            // Halaman detail show
+import 'detail_page.dart'; // Halaman detail show
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -17,10 +17,9 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-
-  // _shows = daftar shows yang sudah diambil dari API
+  // shows = daftar shows yang sudah diambil dari API
   // List<Map<String, dynamic>> karena kita tidak wajib buat model dulu (sesuai soal)
-  List<Map<String, dynamic>> _shows = [];
+  List<dynamic> showsList = [];
 
   // _isLoading = apakah sedang fetching data?
   bool _isLoading = true;
@@ -53,7 +52,7 @@ class _HomePageState extends State<HomePage> {
 
       // Berhasil → update state dengan data baru
       setState(() {
-        _shows = shows;
+        showsList = shows;
         _isLoading = false;
       });
     } catch (e) {
@@ -73,22 +72,21 @@ class _HomePageState extends State<HomePage> {
       // CustomScrollView memungkinkan kombinasi SliverAppBar + Grid
       body: CustomScrollView(
         slivers: [
-
           // SliverAppBar = AppBar yang bisa collapse/expand saat scroll
           SliverAppBar(
-            floating: true,  // Muncul kembali saat scroll ke atas
+            floating: true, // Muncul kembali saat scroll ke atas
             pinned: false,
             backgroundColor: const Color(0xFF141414),
             title: Row(
               children: [
                 const Icon(
-                  Icons.movie_filter,
+                  Icons.gamepad,
                   color: Color(0xFFE50914),
                   size: 28,
                 ),
                 const SizedBox(width: 8),
                 const Text(
-                  'Skuy Nonton!',
+                  'Browse Game',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 22,
@@ -119,7 +117,6 @@ class _HomePageState extends State<HomePage> {
   // Dipisah agar build() lebih bersih dan readable
   // ============================================================
   Widget _buildBody() {
-
     // Jika sedang loading → tampilkan spinner
     if (_isLoading) {
       return const SliverFillRemaining(
@@ -179,19 +176,20 @@ class _HomePageState extends State<HomePage> {
 
         // GridDelegate = aturan tata letak grid
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,        // 2 kolom
-          childAspectRatio: 0.65,   // Rasio lebar:tinggi setiap cell (0.65 = lebih tinggi dari lebar)
-          crossAxisSpacing: 10,     // Jarak horizontal antar item
-          mainAxisSpacing: 10,      // Jarak vertikal antar item
+          crossAxisCount: 2, // 2 kolom
+          childAspectRatio:
+              0.65, // Rasio lebar:tinggi setiap cell (0.65 = lebih tinggi dari lebar)
+          crossAxisSpacing: 10, // Jarak horizontal antar item
+          mainAxisSpacing: 10, // Jarak vertikal antar item
         ),
 
         delegate: SliverChildBuilderDelegate(
           // Builder dipanggil untuk setiap item di grid
           (context, index) {
-            final show = _shows[index]; // Ambil data show berdasarkan index
+            final show = showsList[index]; // Ambil data show berdasarkan index
             return _ShowCard(show: show); // Tampilkan card untuk setiap show
           },
-          childCount: _shows.length, // Jumlah total item
+          childCount: showsList.length, // Jumlah total item
         ),
       ),
     );
@@ -210,12 +208,12 @@ class _ShowCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     // Ekstrak data yang diperlukan menggunakan helper dari TvService
-    final imageUrl = TvService.extractImageUrl(show);
+    final imageData = TvService.extractImageUrl(show);
     final rating = TvService.extractRating(show);
-    final title = show['name'] as String? ?? 'Untitled';
+    final title = show['title'] as String? ?? 'Untitled';
     final showId = show['id'] as int;
+    final genre = show['genre'] as String? ?? 'Unknown';
 
     return GestureDetector(
       // GestureDetector = mendeteksi gesture user (tap, swipe, dll)
@@ -249,19 +247,20 @@ class _ShowCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               // ── Gambar Show ───────────────────────────────
               Expanded(
                 // Expanded = mengisi ruang yang tersisa di dalam Column
                 flex: 3, // Mengambil 3/4 dari total space
-                child: imageUrl != null
+                child: imageData != null
                     ? Image.network(
-                        imageUrl,
+                        imageData,
                         width: double.infinity, // Lebar penuh
-                        fit: BoxFit.cover,       // Potong gambar agar mengisi container
+                        fit: BoxFit
+                            .cover, // Potong gambar agar mengisi container
                         // Tampilkan loading saat gambar sedang download
                         loadingBuilder: (context, child, loadingProgress) {
-                          if (loadingProgress == null) return child; // Sudah selesai
+                          if (loadingProgress == null)
+                            return child; // Sudah selesai
                           return Container(
                             color: const Color(0xFF2A2A2A),
                             child: const Center(
@@ -307,8 +306,9 @@ class _ShowCard extends StatelessWidget {
                       // Judul
                       Text(
                         title,
-                        maxLines: 2,  // Maksimal 2 baris
-                        overflow: TextOverflow.ellipsis, // Potong dengan "..." jika terlalu panjang
+                        maxLines: 2, // Maksimal 2 baris
+                        overflow: TextOverflow
+                            .ellipsis, // Potong dengan "..." jika terlalu panjang
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
@@ -325,9 +325,9 @@ class _ShowCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            // Jika rating null → tampilkan "N/A"
+                            // Jika genre null → tampilkan "N/A"
                             // toStringAsFixed(1) = format angka dengan 1 desimal
-                            rating != null ? rating.toStringAsFixed(1) : 'N/A',
+                            genre,
                             style: const TextStyle(
                               color: Colors.amber,
                               fontSize: 12,

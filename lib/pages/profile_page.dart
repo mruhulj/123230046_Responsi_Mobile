@@ -17,7 +17,6 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
-
   // Username yang tersimpan di SharedPreferences
   String _username = 'Pengguna';
 
@@ -79,7 +78,7 @@ class _ProfilePageState extends State<ProfilePage> {
     // Hapus data session dari SharedPreferences
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('isLoggedIn'); // Hapus status login
-    await prefs.remove('username');   // Hapus username
+    await prefs.remove('username'); // Hapus username
 
     // Navigasi ke halaman login dan hapus semua halaman sebelumnya
     if (mounted) {
@@ -99,12 +98,10 @@ class _ProfilePageState extends State<ProfilePage> {
         title: const Text('Profil'),
         automaticallyImplyLeading: false,
       ),
-
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
-
             const SizedBox(height: 20),
 
             // ── Avatar ───────────────────────────────────────
@@ -138,7 +135,7 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
             const SizedBox(height: 4),
             Text(
-              'Member NontonSkuy',
+              'Member Hydra Games',
               style: TextStyle(
                 color: Colors.grey[500],
                 fontSize: 14,
@@ -184,8 +181,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     // ===================================================
                     // TODO: Ganti dengan kesan kamu yang sebenarnya!
                     // ===================================================
-                    text:
-                        'Praktikum Mobile sangat seru dan menantang! '
+                    text: 'Praktikum Mobile sangat seru dan menantang! '
                         'Banyak hal baru yang dipelajari, terutama tentang '
                         'Flutter dan cara membangun aplikasi mobile modern. '
                         'Senang bisa belajar dari teman-teman yang supportif.',
@@ -199,8 +195,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     // ===================================================
                     // TODO: Ganti dengan pesan kamu yang sebenarnya!
                     // ===================================================
-                    text:
-                        'Semoga praktikum Mobile terus berkembang dan makin '
+                    text: 'Semoga praktikum Mobile terus berkembang dan makin '
                         'keren ke depannya! Terima kasih untuk para asisten '
                         'yang sudah sabar membimbing kami. '
                         'Sukses selalu! 🚀',
@@ -224,7 +219,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 children: [
                   _buildInfoItem(Icons.info_outline, 'Versi Aplikasi', '1.0.0'),
                   const Divider(color: Color(0xFF333333), height: 20),
-                  _buildInfoItem(Icons.api, 'Data Source', 'TVMaze API'),
+                  _buildInfoItem(Icons.api, 'Data Source', 'Hydra Games'),
                   const Divider(color: Color(0xFF333333), height: 20),
                   _buildInfoItem(Icons.code, 'Dibuat dengan', 'Flutter & Dart'),
                 ],
