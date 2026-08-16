@@ -1,17 +1,40 @@
-# latres_mobile_123230046
+# Flutter Responsi Mobile — TV Show Browser
 
-A new Flutter project.
+Aplikasi Flutter untuk menjelajahi daftar acara/game (menggunakan API FreeToGame) dengan fitur login, halaman utama, detail item, dan daftar favorit. Dikerjakan untuk ujian responsi Praktikum Teknologi dan Pemrograman Mobile.
 
-## Getting Started
+**Mahasiswa:** Muhammad Ruhul Jadid — 123230046
 
-This project is a starting point for a Flutter application.
+> Catatan: implementasi pada repo ini menggunakan basis kode yang sama dengan [`latres_mobile_123230046`](https://github.com/mruhulj/latres_mobile_123230046) (latihan responsi sebelumnya) — dikembangkan lebih lanjut untuk ujian responsi.
 
-A few resources to get you started if this is your first Flutter project:
+## Fitur
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Login page
+- Home page — daftar item dari API
+- Detail page — detail per item
+- Favorite page — daftar item favorit
+- Service layer terpisah (`TvService`) untuk komunikasi API — menerapkan pola Repository
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Struktur
+
+```
+lib/
+├── models/favorite_show.dart
+├── pages/login_page.dart
+├── pages/home_page.dart
+├── pages/main_page.dart
+├── pages/detail_page.dart
+├── pages/favorite_page.dart
+├── services/tv_service.dart   # Service layer untuk fetch data API
+└── main.dart
+```
+
+## Tech Stack
+
+Flutter · Dart · REST API (FreeToGame)
+
+## Menjalankan Project
+
+```bash
+flutter pub get
+flutter run
+```
